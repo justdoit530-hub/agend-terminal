@@ -138,6 +138,7 @@ PR #119 run 44455147810 failed audit, then Check (macos-latest).
 - `RUSTSEC-2026-0459` is `libsqlite3-sys` 0.28.0 (C SQLite CVE-2026-119375), patched in `>= 0.39.0`. `rusqlite` 0.41.1 is the first release that depends on that line. It declares rustc 1.89, so `rust-version` and the CI and release MSRV gates move from 1.88 to 1.89. `default-features = false` keeps 0.41's `ffi-sqlite-wasm-rs` default off; `bundled` stays on.
 - `RUSTSEC-2026-0538` is `quinn-udp` 0.5.14 via `reqwest` → `quinn` 0.11.9, patched in `>= 0.5.16, < 0.6.0`. quinn requires `^0.5`, so the lockfile moves to 0.5.16 and quinn stays 0.11.9.
 - Those IDs are not added to the audit ignore list. The CI job still fails closed on vulnerability-class advisories, and both have a patched release.
+- `RUSTSEC-2026-0592` is `url` 2.5.8 (stack overflow in `Url::origin()` on nested `blob:` URLs), patched in `>= 2.5.9`. PR #119 run 46962239848 on b48a437 failed only this advisory after the DB update, and the squash merge onto main still carries `url` 2.5.8. Patch bump only.
 
 ## macOS
 
