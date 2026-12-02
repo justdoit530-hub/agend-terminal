@@ -1,2 +1,4 @@
 Agend-Terminal
 Copyright 2026 Huang ChiaCheng (黃家政)
+
+crates/agend-holder-poc includes code adapted from suzuke/AgEnD crates/agend-holder (Apache-2.0).
